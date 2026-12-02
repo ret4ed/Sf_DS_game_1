@@ -1,0 +1,30 @@
+#Конфигурация пайплайна VSK KASKO
+
+paths:
+  raw_data: "data/data_vsk.xlsx"
+  sheet_data: "data_full"
+  output: "output/predictions.xlsx"
+
+target:
+  column: "target"
+  train_values: [0, 1]
+  test_value: -1
+  id_column: "ID"
+
+preprocessing:
+  na_category: "н.д."
+  numeric_impute: "median"
+  high_cardinality: ["Model", "passport_region", "Brand", "Filial"]
+  low_cardinality: ["product", "category", "deduct", "deduct_amount", "Bank", "sex"]
+  binary: ["Type_ts", "VIP", "GAP", "married", "channel - map", "kvs_type"]
+
+models:
+  logistic:
+    C: 10
+    class_weight: "balanced"
+  tree:
+    max_depth: 5
+    min_samples_leaf: 5
+    class_weight: "balanced"
+
+random_state: 42
